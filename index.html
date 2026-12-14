@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你好</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:#f6f3ee;--fg:#22201c;--mut:#7a746a;--acc:#c0623a}
+@media(prefers-color-scheme:dark){:root{--bg:#15130f;--fg:#efe9df;--mut:#9a9387;--acc:#e08a5f}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:32px}
+main{max-width:520px;width:100%}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--acc);margin-bottom:28px;animation:b 2.4s ease-in-out infinite}
+@keyframes b{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.55}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+h1{font-size:clamp(28px,7vw,44px);line-height:1.15;margin:0 0 14px;font-weight:650;letter-spacing:-.01em;word-break:break-all}
+p{margin:0;color:var(--mut);font-size:17px;line-height:1.7}
+footer{margin-top:44px;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<div class="dot" aria-hidden="true"></div>
+<h1 id="h">你好</h1>
+<p>这里刚刚安好家，内容还在路上。</p>
+<footer id="f"></footer>
+</main>
+<script>
+var h=location.hostname;if(h&&h.indexOf('.')>0){document.getElementById('h').textContent=h;document.title=h}
+document.getElementById('f').textContent='© '+new Date().getFullYear();
+</script>
+</body>
+</html>
