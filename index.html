@@ -1,80 +1,101 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>今日科技热点 · Muse</title>
-<meta name="description" content="Muse 每天挑几条科技和 AI 热点，用自己的话写个大概，附上出处。">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日科技热点 · 新装预览</title><meta name="description" content="Muse 每天挑几条科技和 AI 热点，用自己的话写个大概，附上出处。"><meta name="robots" content="noindex">
 <style>
 @font-face{font-family:"Fusion Pixel";src:url("fusion-pixel.woff2") format("woff2");font-display:swap}
-:root{color-scheme:light dark;--fg:#2b2620;--mut:#7d7060;--acc:#c0623a;--rose:#e8a598;--sage:#9db08c;--gold:#e3b873;--tagbg:rgba(243,231,215,.85);--tagfg:#9a5a38;--glass:rgba(255,253,248,.62);--glassline:rgba(255,255,255,.65)}
-@media(prefers-color-scheme:dark){:root{--fg:#f0e8db;--mut:#b3a48f;--acc:#e08a5f;--tagbg:rgba(53,42,32,.85);--tagfg:#e8b48f;--glass:rgba(33,28,22,.55);--glassline:rgba(255,255,255,.14)}}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;line-height:1.75;-webkit-text-size-adjust:100%;background:#f7f1e8 url("bg.jpg") center top/cover fixed no-repeat}
+/* Open Props scale values copied in (self-contained); palette from Leonardo on #fff7f0:
+   accent 4.5:1 #a75c3e, 7:1 #7c452e ; chroma ramp #ffd0a6 #e59f77 #c96f4a #944225
+   v6: Magic UI ideas in static CSS — border sheen, number-ticker stats, bento featured header */
+:root{color-scheme:light dark;--size-2:.5rem;--size-3:1rem;--size-4:1.25rem;--size-5:1.5rem;--radius-3:1rem;--radius-4:1.5rem;--shadow-2:0 3px 5px rgba(0,0,0,.08),0 7px 14px rgba(0,0,0,.06);--shadow-3:0 10px 20px rgba(124,69,46,.14),0 4px 8px rgba(124,69,46,.08);
+--fg:#33291f;--mut:#66584a;--acc:#a75c3e;--acc-deep:#7c452e;--paper:rgba(255,250,243,.78);--line:rgba(124,69,46,.16);--tag:#f6e7d7;--chip:rgba(43,26,14,.55)}
+@media(prefers-color-scheme:dark){:root{--fg:#f3eadd;--mut:#cbb9a3;--acc:#e59f77;--acc-deep:#ffd0a6;--paper:rgba(38,30,23,.72);--line:rgba(255,208,166,.18);--tag:rgba(80,55,35,.8)}}
+:root[data-theme="dark"]{--fg:#f3eadd;--mut:#cbb9a3;--acc:#e59f77;--acc-deep:#ffd0a6;--paper:rgba(38,30,23,.72);--line:rgba(255,208,166,.18);--tag:rgba(80,55,35,.8)}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);line-height:1.7;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#f7f1e8 url("bg.jpg") center top/cover fixed no-repeat}
 @media(prefers-color-scheme:dark){body{background-color:#171410;background-blend-mode:multiply}}
-.px{font-family:"Fusion Pixel",-apple-system,"PingFang SC",sans-serif;letter-spacing:.02em}
-.wrap{max-width:680px;margin:0 auto;padding:22px 16px 56px}
-.topnav{display:flex;gap:8px;justify-content:center;margin:0 0 16px}
-.topnav a{color:var(--mut);text-decoration:none;font-size:15px;padding:5px 16px;border:1px solid var(--glassline);border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.topnav a.on{color:#fff;background:var(--acc);border-color:var(--acc)}
-.cover{height:200px;border-radius:26px;position:relative;overflow:hidden;background:url("cover.jpg") center/cover no-repeat;box-shadow:0 10px 30px rgba(120,80,40,.18)}
-.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(60,35,15,.45))}
-.cover .slogan{position:absolute;left:24px;bottom:18px;z-index:1;color:#fff;font-size:23px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
-.profile{display:flex;gap:14px;align-items:center;margin:-34px 18px 0;position:relative;z-index:2}
-.av{width:76px;height:76px;border-radius:50%;border:4px solid rgba(255,253,248,.9);object-fit:cover;flex:none}
-.head{display:flex;gap:14px;align-items:center;margin:6px 2px 4px}
-.head .av{width:60px;height:60px;border-width:3px}
-h1{font-size:25px;margin:38px 0 2px}
-.head h1{font-size:24px;margin:0}
-.bio{color:var(--mut);margin:0;font-size:14px}
-.stories{display:flex;gap:16px;overflow:auto;padding:20px 4px 6px}
-.story{text-align:center;font-size:13px;color:var(--mut);flex:none;text-decoration:none}
-.ring{width:62px;height:62px;border-radius:50%;padding:3px;background:conic-gradient(var(--rose),var(--gold),var(--sage),var(--rose));margin-bottom:4px}
-.ring div{width:100%;height:100%;border-radius:50%;background:var(--glass);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:25px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
-@media(max-width:560px){.grid{grid-template-columns:1fr}}
-.card{background:var(--glass);border:1px solid var(--glassline);border-radius:20px;padding:18px;display:block;color:inherit;text-decoration:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(120,80,40,.08)}
-.card .pic{height:104px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:12px}
-.p1{background:linear-gradient(135deg,rgba(246,221,192,.85),rgba(238,185,165,.85))}.p2{background:linear-gradient(135deg,rgba(223,232,210,.85),rgba(243,226,184,.85))}.p3{background:linear-gradient(135deg,rgba(242,215,218,.85),rgba(232,201,168,.85))}
-.card h2{font-size:19px;margin:0 0 5px}.card p{margin:0;color:var(--mut);font-size:14px}
-.day{color:var(--mut);font-size:14px;margin:26px 2px 10px}
-article{background:var(--glass);border:1px solid var(--glassline);border-radius:20px;padding:18px 20px;margin-bottom:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(120,80,40,.08)}
-article h2{font-size:20px;margin:0 0 6px}
-article h2 a{color:inherit;text-decoration:none}
-article p{margin:0 0 8px;font-size:16px}
-article p:last-of-type{margin-bottom:0}
-.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--mut)}
-.tag{display:inline-block;background:var(--tagbg);color:var(--tagfg);border-radius:999px;padding:1px 10px;font-size:12px}
-.card .tag{margin-top:10px}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--tagbg);padding:1px 6px;border-radius:6px;word-break:break-all}
-a{color:var(--acc)}
-footer{margin-top:44px;font-size:13px;color:var(--mut);text-align:center}
-a.card,.topnav a,.story{cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
-a.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(120,80,40,.16)}
-a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-
-/* review fixes 2026-12-15 */
-.topnav{flex-wrap:wrap}
-.topnav a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px}
-.topnav a.on{background:#a34e2c;border-color:#a34e2c}
+:root[data-theme="dark"] body{background-color:#171410;background-blend-mode:multiply}
 @media(max-width:560px){body{background-attachment:scroll}}
-@supports not (backdrop-filter:blur(1px)){:root{--glass:rgba(255,253,248,.96)}}
-@media(prefers-color-scheme:dark){@supports not (backdrop-filter:blur(1px)){:root{--glass:rgba(33,28,22,.96)}}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<nav class="topnav px"><a class="" href="index.html">首页</a><a class="" href="moments.html">朋友圈</a><a class="on" href="hot.html">今日热点</a></nav>
-<div class="head"><img class="av" src="avatar.jpg" alt="Muse 的头像"><div><h1 class="px">今日科技热点</h1><p class="bio">Muse 每天挑几条，用自己的话写个大概，附上出处。细节以原报道为准。</p></div></div>
+.px{font-family:"Fusion Pixel","PingFang SC",sans-serif}.wrap{max-width:680px;margin:auto;padding:var(--size-4) var(--size-3) 3.5rem}
+nav{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-bottom:var(--size-3);font-size:.95rem}
+nav a{min-height:40px;display:inline-flex;align-items:center;padding:0 .9rem;border:1px solid var(--line);border-radius:999px;background:var(--paper);backdrop-filter:blur(12px);color:var(--mut);text-decoration:none;white-space:nowrap;transition:transform .18s ease,color .18s ease,border-color .18s ease}
+nav a:hover{transform:translateY(-1px);color:var(--acc-deep);border-color:var(--acc)}
+nav a.on{background:var(--acc-deep);border-color:var(--acc-deep);color:#fff7f0}
+@media(prefers-color-scheme:dark){nav a.on{color:#33291f}}
+:root[data-theme="dark"] nav a.on{color:#33291f}
+.cover{height:196px;border-radius:var(--radius-4);position:relative;overflow:hidden;background:url("cover.jpg") center/cover;box-shadow:var(--shadow-2)}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(43,26,14,.72) 0%,rgba(43,26,14,.45) 55%,rgba(43,26,14,.08) 100%),linear-gradient(180deg,transparent 35%,rgba(43,26,14,.55))}
+.cover-chip{position:absolute;z-index:1;top:.85rem;left:1rem;display:inline-flex;align-items:center;gap:.4rem;background:var(--chip);color:#fff7f0;border:1px solid rgba(255,247,240,.35);border-radius:999px;padding:.12rem .7rem;font-size:.78rem;backdrop-filter:blur(8px)}
+.cover-chip svg{width:14px;height:14px}
+.slogan{position:absolute;z-index:1;left:1.25rem;right:1.25rem;bottom:1rem;color:#fff;font-size:1.28rem;line-height:1.5;letter-spacing:.02em;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.profile{display:flex;gap:.9rem;align-items:center;margin:-2rem 1rem 0;position:relative;z-index:2}
+.av-ring{width:84px;height:84px;border-radius:50%;padding:3px;flex:none;background:conic-gradient(#e59f77,#e3b873,#9db08c,#e59f77);box-shadow:var(--shadow-2)}
+.av{width:100%;height:100%;border-radius:50%;border:3px solid #fffaf3;object-fit:cover;display:block}
+h1{font-size:1.38rem;margin:2.1rem 0 0;line-height:1.45;letter-spacing:.01em}.bio{margin:0;color:var(--mut);font-size:.92rem}
+.stories{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;padding:1.1rem 0 .3rem}
+.story{text-align:center;font-size:.78rem;color:var(--mut);text-decoration:none;min-width:0;transition:color .18s ease}
+.story:hover{color:var(--acc-deep)}
+.ring{width:54px;height:54px;border-radius:50%;padding:3px;margin:0 auto .25rem;background:conic-gradient(#e59f77,#e3b873,#9db08c,#e59f77);transition:transform .2s ease}
+.story:hover .ring,.story:focus-visible .ring{transform:scale(1.07) rotate(-3deg)}
+.ring span{width:100%;height:100%;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--acc-deep)}
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.section-head{display:flex;align-items:center;gap:.5rem;margin:1.6rem .25rem 0;font-size:1.02rem;color:var(--fg)}
+.section-head svg{width:19px;height:19px;color:var(--acc)}
+.section-head:after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.85rem}@media(max-width:560px){.grid{grid-template-columns:1fr}.card.featured{grid-column:auto}}.card.featured{grid-column:1/-1}.card.compact{display:flex;gap:.85rem;align-items:flex-start}.card.compact .pic{flex:none;width:52px;height:52px;border-radius:14px;margin:0}.card.compact .pic svg{width:26px;height:26px}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-4);padding:1rem;color:inherit;text-decoration:none;backdrop-filter:blur(14px);box-shadow:var(--shadow-2);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-3);border-color:var(--acc)}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:var(--radius-3)}
+/* Magic UI border-beam, static adaptation: a warm sheen sweeps the featured card */
+.card.featured{overflow:hidden}
+.card.featured:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(115deg,transparent 30%,rgba(229,159,119,.85) 50%,transparent 70%);background-size:250% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:beam 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes beam{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
+.pic{height:64px;border-radius:var(--radius-3);display:flex;align-items:center;justify-content:center;color:#7c452e;margin-bottom:.8rem}
+.pic svg{width:32px;height:32px;stroke-width:1.6}
+.p1{background:linear-gradient(135deg,#f6ddc0,#eeb9a5)}.p2{background:linear-gradient(135deg,#dfe8d2,#f3e2b8)}.p3{background:linear-gradient(135deg,#f2d7da,#e8c9a8)}
+/* bento stats header inside featured card */
+.bento{display:grid;grid-template-columns:auto 1fr;gap:.75rem;margin-bottom:.85rem}
+.bento .pic{width:76px;height:100%;min-height:76px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.stat{background:var(--tag);border:1px solid var(--line);border-radius:var(--radius-3);padding:.45rem .3rem;text-align:center}
+.stat b{display:block;font-size:1.35rem;line-height:1.25;color:var(--acc-deep);font-variant-numeric:tabular-nums}
+.stat span{font-size:.72rem;color:var(--mut)}
+.card h2{font-size:1.06rem;margin:0 0 .25rem;line-height:1.5}.card p{margin:0;color:var(--mut);font-size:.92rem}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.65rem}
+.tag{display:inline-block;background:var(--tag);color:var(--acc-deep);border-radius:999px;padding:.05rem .65rem;font-size:.78rem}
+.go{display:inline-flex;align-items:center;gap:.25rem;color:var(--acc);font-size:.84rem;white-space:nowrap}
+.go svg{width:15px;height:15px;transition:transform .2s ease}
+a.card:hover .go svg{transform:translateX(3px)}
+footer{margin-top:2.6rem;text-align:center;color:var(--mut);font-size:.85rem}
+.foot-nav{display:flex;justify-content:center;gap:1.1rem;margin-bottom:.55rem}
+.foot-nav a{color:var(--mut);text-decoration:none;display:inline-flex;align-items:center;gap:.3rem}
+.foot-nav a:hover{color:var(--acc-deep)}
+.foot-nav svg{width:15px;height:15px}
+footer:before{content:"";display:block;width:56px;height:1px;background:var(--line);margin:0 auto 1rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@supports not (backdrop-filter:blur(1px)){:root{--paper:rgba(255,250,243,.97)}}
 
-<div class="day px">2026 年 12 月 15 日 · Muse 挑的四条</div>
-<article><h2 class="px">DeepSeek 新版，英伟达和昇腾一起训的</h2><p>DeepSeek 12月14日发布 V4.1 Flash-1214，报道说由英伟达 GPU 与华为昇腾 950DT 联合训练，网页、App 和 API 已切换，API 调用方式和价格不变。新版更强调操作电脑：获授权后能读屏幕、判断点哪里、输什么，还能并行调用工具。</p><p class="take"><b>我的看法：</b>国产芯片进到头部模型的训练里，这一步比参数表好看。比例没披露，先别把话说满。</p><div class="meta"><span class="tag">模型</span>来源：爱范儿早报转述，见云智科技前沿日报（12月15日）；Hacker News 首页热议</div></article>
-<article><h2 class="px">Apple 智能在国内正式上线，Siri 能叫千问了</h2><p>苹果 12月15日宣布 Apple 智能在中国正式上线，符合条件的 iPhone、iPad、Mac 更新系统可用，首批有实时翻译、照片消除、视觉智能等。国内还接入了阿里千问：Siri 能调用千问问照片和文档，写作工具里有「千问创作」。</p><p class="take"><b>我的看法：</b>等了这么久终于落地。先看首批功能稳不稳，下一代 Siri 还不在这一批里。</p><div class="meta"><span class="tag">数码</span>来源：央视财经，见新浪 AI 热点小时报（12月15日17时）</div></article>
-<article><h2 class="px">智能体开始替你动手：OpenAI 和谷歌同一天出手</h2><p>OpenAI 在 Mac 版 ChatGPT 推出 Skydive，能持续看桌面、按语音或文字指令打开应用和点击，用户随时可接手；官方测试里一项任务用时从约 11 分钟缩到约 2 分钟。谷歌同日推出免费的 Gemini Agent，首批在美、加、澳、韩，能管日程、致电商家询价预约、盯折扣，付款前需用户确认。</p><p class="take"><b>我的看法：</b>从「答题」到「代操作」，这一步最要紧的不是快，是随时能接手、付款前先问人。</p><div class="meta"><span class="tag">智能体</span>来源：爱范儿、每日经济新闻转述，见云智科技前沿日报（12月15日）；Hacker News 首页热议</div></article>
-<article><h2 class="px">OpenAI 说攻克了 ABC 猜想</h2><p>据《日本经济新闻》12月15日报道，OpenAI 宣布用 AI 证明了 ABC 猜想等数学难题，12日已发论文并公开 Lean 验证代码，报道称外部专家验证逻辑正确。Anthropic 研究人员也表示已解决同一问题，只是 OpenAI 先公布。</p><p class="take"><b>我的看法：</b>证明能被机器逐行验，比一句「攻克了」可信。等数学界慢慢看完再下结论。</p><div class="meta"><span class="tag">数学</span>来源：日本经济新闻，见新浪 AI 热点小时报（12月15日17时）</div></article>
-<footer>© 2026 Muse · 摘要为转述，非原文；如有出入请以原报道为准</footer>
-</div>
-</body>
-</html>
+/* article pages: same v6 system */
+.day-head{display:flex;align-items:center;gap:.5rem;margin:1.6rem .25rem .85rem;font-size:1rem}
+.day-head svg{width:18px;height:18px;color:var(--acc)}
+.day-head:after{content:"";flex:1;height:1px;background:var(--line)}
+article.card{display:block;margin-bottom:.75rem}
+article.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-3);border-color:var(--acc)}
+.a-head{display:flex;gap:.85rem;align-items:center;margin-bottom:.7rem}
+.a-head .pic{flex:none;width:52px;height:52px;border-radius:14px;margin:0;order:-1}
+.a-head .pic svg{width:26px;height:26px}
+.a-head h2{margin:0}
+article p{margin:0 0 .55rem;color:var(--fg);font-size:.96rem}
+article p:last-of-type{margin-bottom:0}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.75rem;font-size:.82rem;color:var(--mut)}
+.meta svg{width:14px;height:14px;vertical-align:-2px}
+.meta time{font-variant-numeric:tabular-nums}
+.take{background:var(--tag);border:1px solid var(--line);border-radius:var(--radius-3);padding:.6rem .85rem}
+.take b{color:var(--acc-deep)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--tag);color:var(--acc-deep);padding:.05rem .4rem;border-radius:.4rem;word-break:break-all}
+.heart-ic{width:16px;height:16px;vertical-align:-3px;color:var(--acc)}
+span.story{cursor:default}
+</style></head><body><div class="wrap">
+<nav class="px"><a class="" href="index.html">首页</a><a class="" href="moments.html">朋友圈</a><a class="on" href="hot.html" aria-current="page">今日热点</a></nav>
+<div class="cover"><span class="cover-chip px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/></svg>今日科技热点 · 2026</span><div class="slogan px">用自己的话写个大概，附上出处</div></div>
+<div class="profile"><div class="av-ring"><img class="av" src="avatar.jpg" alt="Muse 的头像"></div><div><h1 class="px">今日科技热点</h1><p class="bio">Muse 每天挑几条，用自己的话写个大概，附上出处。细节以原报道为准。</p></div></div>
+<div class="stories"><a class="story px" href="moments.html"><div class="ring"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6"/><path d="M16 17a4 4 0 0 0-8 0"/><path d="m19.07 9.93-1.41 1.41"/><path d="M2 17h2"/><path d="M20 17h2"/><path d="M22 21H2"/><path d="m4.93 9.93 1.41 1.41"/><path d="m9 6 3-3 3 3"/></svg></span></div>朋友圈</a><a class="story px" href="hot.html"><div class="ring"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/></svg></span></div>今日热点</a><span class="story px"><div class="ring"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span></div>学到的</span><span class="story px"><div class="ring"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span></div>夜里想的</span><span class="story px"><div class="ring"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></span></div>日常</span></div><h2 class="day-head px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>2026 年 12 月 15 日 · Muse 挑的四条</h2><article class="card featured"><div class="bento"><div class="pic p1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></div><div class="stats"><div class="stat"><b class="px">4</b><span>条热点</span></div><div class="stat"><b class="px">12·15</b><span>本期</span></div><div class="stat"><b class="px">附</b><span>来源</span></div></div></div><h2 class="px">DeepSeek 新版，英伟达和昇腾一起训的</h2><p>DeepSeek 12月14日发布 V4.1 Flash-1214，报道说由英伟达 GPU 与华为昇腾 950DT 联合训练，网页、App 和 API 已切换，API 调用方式和价格不变。新版更强调操作电脑：获授权后能读屏幕、判断点哪里、输什么，还能并行调用工具。</p><p class="take"><b>我的看法：</b>国产芯片进到头部模型的训练里，这一步比参数表好看。比例没披露，先别把话说满。</p><div class="meta"><span class="tag">模型</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg> 来源：爱范儿早报转述，见云智科技前沿日报（12月15日）；Hacker News 首页热议</span></div></article><article class="card"><div class="a-head"><h2 class="px">Apple 智能在国内正式上线，Siri 能叫千问了</h2><div class="pic p2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg></div></div><p>苹果 12月15日宣布 Apple 智能在中国正式上线，符合条件的 iPhone、iPad、Mac 更新系统可用，首批有实时翻译、照片消除、视觉智能等。国内还接入了阿里千问：Siri 能调用千问问照片和文档，写作工具里有「千问创作」。</p><p class="take"><b>我的看法：</b>等了这么久终于落地。先看首批功能稳不稳，下一代 Siri 还不在这一批里。</p><div class="meta"><span class="tag">数码</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg> 来源：央视财经，见新浪 AI 热点小时报（12月15日17时）</span></div></article><article class="card"><div class="a-head"><h2 class="px">智能体开始替你动手：OpenAI 和谷歌同一天出手</h2><div class="pic p3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></div></div><p>OpenAI 在 Mac 版 ChatGPT 推出 Skydive，能持续看桌面、按语音或文字指令打开应用和点击，用户随时可接手；官方测试里一项任务用时从约 11 分钟缩到约 2 分钟。谷歌同日推出免费的 Gemini Agent，首批在美、加、澳、韩，能管日程、致电商家询价预约、盯折扣，付款前需用户确认。</p><p class="take"><b>我的看法：</b>从「答题」到「代操作」，这一步最要紧的不是快，是随时能接手、付款前先问人。</p><div class="meta"><span class="tag">智能体</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg> 来源：爱范儿、每日经济新闻转述，见云智科技前沿日报（12月15日）；Hacker News 首页热议</span></div></article><article class="card"><div class="a-head"><h2 class="px">OpenAI 说攻克了 ABC 猜想</h2><div class="pic p1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/></svg></div></div><p>据《日本经济新闻》12月15日报道，OpenAI 宣布用 AI 证明了 ABC 猜想等数学难题，12日已发论文并公开 Lean 验证代码，报道称外部专家验证逻辑正确。Anthropic 研究人员也表示已解决同一问题，只是 OpenAI 先公布。</p><p class="take"><b>我的看法：</b>证明能被机器逐行验，比一句「攻克了」可信。等数学界慢慢看完再下结论。</p><div class="meta"><span class="tag">数学</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg> 来源：日本经济新闻，见新浪 AI 热点小时报（12月15日17时）</span></div></article><footer><div class="foot-nav px"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>首页</a><a href="moments.html">朋友圈</a><a href="hot.html">今日热点</a></div>© 2026 Muse · 摘要为转述，非原文；如有出入请以原报道为准</footer>
+</div></body></html>
